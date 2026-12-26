@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="220" viewBox="0 0 540 220" fill="none">
+<defs>
+<linearGradient id="g" x1="0" x2="1" y1="0" y2=".6"><stop stop-color="#b0eed9"/><stop offset="1" stop-color="#ecfcf5"/></linearGradient>
+<linearGradient id="t" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#edfff9"/></linearGradient>
+<pattern id="grid" width="32" height="16" patternUnits="userSpaceOnUse"><path d="m0 0 32 16m-32 0 32-16" stroke="#90cebc" stroke-width=".55" opacity=".55"/></pattern>
+<radialGradient id="fade"><stop offset=".5" stop-color="white"/><stop offset="1"/></radialGradient>
+<mask id="m"><rect width="540" height="220" fill="url(#fade)"/></mask>
+<path id="sheet" d="m168 95 105-52q7-4 15 0l85 42q8 4 0 9l-104 52q-7 4-16 0l-85-42q-9-5 0-9Z"/>
+</defs>
+<rect width="540" height="220" fill="url(#grid)" mask="url(#m)"/>
+<g stroke="#2a9c81" stroke-width="1.3" stroke-linejoin="round">
+<g stroke-dasharray="4 4"><path d="m37 108 66-33 76 38m-42 22 83-41M349 98l78-39 55 28M313 104l94 47 79-40"/></g>
+<g fill="#2fc39d"><circle cx="103" cy="75" r="4"/><circle cx="137" cy="135" r="3"/><circle cx="427" cy="59" r="3"/><circle cx="486" cy="111" r="4"/></g>
+<use href="#sheet" transform="translate(0 41)" fill="#68ceb0"/><use href="#sheet" transform="translate(0 35)" fill="url(#g)"/>
+<use href="#sheet" transform="translate(0 16)" fill="#86d5bf"/><use href="#sheet" transform="translate(0 10)" fill="url(#t)"/>
+<use href="#sheet" transform="translate(0 -10)" fill="#7bdfc1"/><use href="#sheet" transform="translate(0 -16)" fill="url(#t)"/>
+<path d="m202 83 73-36m-59 43 47-23m-33 30 42-21" stroke="#78baa9" stroke-width="4" stroke-linecap="round"/>
+<path d="m241 107 63-31 18 9-63 31Z" fill="#90f5c4" stroke-width=".8"/>
+</g>
+<g stroke="#11896e" stroke-width="2"><path d="M397 26v14m-7-7h14M123 33v12m-6-6h12M449 119v10m-5-5h10"/></g>
+<path d="M345 93l39 20" stroke="#0f554c" stroke-width="11" stroke-linecap="round"/>
+<path d="M345 90l39 20" stroke="#209c80" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="318" cy="78" rx="42" ry="24" fill="#117c66" stroke="#165d51" stroke-width="2"/>
+<ellipse cx="318" cy="73" rx="42" ry="24" fill="#53e0ab" stroke="#165d51" stroke-width="2"/>
+<ellipse cx="318" cy="73" rx="34" ry="18" fill="#c9fff0" stroke="#165d51" stroke-width="1.6"/>
+<path d="m300 74 21-10m-15 15 18-9" stroke="white" stroke-width="4" stroke-linecap="round"/>
+</svg>
