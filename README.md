@@ -1,6 +1,6 @@
 # SIFT — Agent Search & Evidence Inspection
 
-An agent-oriented search and web evidence engine developed for Hack the Flame 2.0. SIFT helps an agent find relevant sources, inspect their structure, and retrieve the portions needed to answer a query without loading every page into the model context.
+An agent-oriented search and web evidence engine developed to help an agent find relevant sources, inspect their structure, and retrieve the portions needed to answer a query without loading every page into the model context.
 
 ## What it does
 
