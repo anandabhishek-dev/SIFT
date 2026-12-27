@@ -5,7 +5,7 @@ usage() {
   printf '%s\n' \
     'Usage: [MODE=check|practice|final] bash run-benchmark.sh' \
     'Requires Bash and Node.js 22+.' \
-    'ENGINE_CMD  Trusted foreground server command (default: python3 server.py --port $PORT)' \
+    'ENGINE_CMD  Trusted foreground server command (default: Sift .venv Uvicorn server)' \
     'PORT        Local engine port (default: 8787)' \
     'QUERY       Query your engine can answer (check mode only)' \
     'NAME        Participant name to show on the leaderboard (required for a new run)' \
@@ -21,7 +21,7 @@ case "${1:-}" in
 esac
 if (( $# )); then usage >&2; exit 2; fi
 
-: "${ENGINE_CMD:=python3 server.py --port ${PORT:-8787}}"
+cd "$(dirname "$0")"
 : "${PORT:=8787}"
 : "${QUERY:=Pine Harbor ferry weekend schedule}"
 : "${MODE:=check}"
@@ -47,6 +47,17 @@ fi
 if ! command -v node >/dev/null || ! node -e 'process.exit(Number(process.versions.node.split(".")[0]) < 22 ? 1 : 0)'; then
   printf "Node.js 22 or newer is required\n" >&2
   exit 2
+fi
+
+# The default uses the same environment and backend as run.sh.
+# A custom ENGINE_CMD remains supported for the official runner.
+if [[ -z "${ENGINE_CMD:-}" ]]; then
+  if [[ ! -x .venv/bin/python ]]; then
+    printf '%s\n' 'Run bash run.sh --setup first to prepare the Sift backend.' >&2
+    exit 2
+  fi
+  make
+  ENGINE_CMD='.venv/bin/python -m uvicorn backend.api:app --host 127.0.0.1 --port "$PORT" --no-access-log'
 fi
 
 port_ready() { ( : >"/dev/tcp/127.0.0.1/$PORT" ) 2>/dev/null; }
