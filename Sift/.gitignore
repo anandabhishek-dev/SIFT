@@ -17,3 +17,16 @@ __pycache__/
 *.pyc
 .DS_Store
 *.log
+
+# Additional generated/private files
+frontend/out/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.jsonl
+*.zip
+*.pem
+*.key
+*.p12
+*.pfx
