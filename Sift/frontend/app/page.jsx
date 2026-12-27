@@ -304,7 +304,7 @@ function Results({ response, onSelect, busy }) {
   return (
     <div className="cards">
       {response.results.map((r, i) => {
-        const Icon = icons[i];
+        const Icon = icons[i % icons.length];
         return (
           <article className="panel result" key={r.url}>
             <button
@@ -313,7 +313,7 @@ function Results({ response, onSelect, busy }) {
               onClick={() => onSelect(r.url)}
               disabled={busy != null}
             >
-              <span className={"avatar a" + i}>
+              <span className={"avatar a" + (i % icons.length)}>
                 <Icon />
               </span>
               <span className="grow">
@@ -642,7 +642,7 @@ export default function Home() {
             <span className={"health " + (health?.status === "ok" ? "on" : "")}>
               {health
                 ? health.status === "ok"
-                  ? "Engine online"
+                  ? health.hosted_mode === "sample" ? "Public sample demo" : "Engine online"
                   : "Offline"
                 : "Connecting"}
             </span>
@@ -653,7 +653,8 @@ export default function Home() {
                 setAsk(mode === "sample" ? "" : query);
                 setDialog("Inspect a URL");
               }}
-              disabled={busy != null}
+              disabled={busy != null || health?.hosted_mode === "sample"}
+              title={health?.hosted_mode === "sample" ? "Public demo uses fictional sample pages" : undefined}
             >
               <Link2 />
               Inspect a URL
@@ -770,7 +771,8 @@ export default function Home() {
                     <button
                       aria-pressed={mode === key}
                       key={key}
-                      disabled={busy != null}
+                      disabled={busy != null || (key === "live" && health?.hosted_mode === "sample")}
+                      title={key === "live" && health?.hosted_mode === "sample" ? "Live search is available in the private hosted demo" : undefined}
                       onClick={() => change(key)}
                     >
                       <I />
